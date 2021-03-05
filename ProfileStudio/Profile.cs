@@ -1,0 +1,306 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using MathNet.Numerics.Distributions;
+using System.ComponentModel;
+
+namespace ProfileStudio
+{
+    public interface curve
+    {
+        double eval(double pt);
+        double[] getSpec();
+        void Invalidate();
+
+    }
+    public abstract class CachedCurve
+    {
+        public double[] cache;
+        protected bool cache_valid;
+        protected double runLength = 1.0;
+        protected int size = 1024;
+        public int Size
+        {
+            get { return size; }
+            set { size = value; cache_valid = false; }
+        }
+        public double RunLength
+        {
+            get { return runLength; }
+            set { runLength = value; cache_valid = false; }
+        }
+        public void Invalidate()
+        {
+            cache_valid = false;
+        }
+        public void reCache()
+        {
+            cache = new double[size];
+            for (int i = 0; i < size; i++)
+            {
+                cache[i] = eval((double)i * ((double)runLength/(double)size));
+            }
+            cache_valid = true;
+        }
+        public double[] Cache
+        {
+            get
+            {
+                if (cache_valid) return cache;
+                else { reCache(); return cache; }
+            }
+            set { }
+        }
+        public abstract double eval(double pt);
+    }
+    public class LinearBaseline : CachedCurve
+    {
+        private double m = 0;
+        private double b = 0;
+
+        public double M { get => m; set  { m = value; Invalidate(); } }
+        public double B { get => b; set  { b = value; Invalidate();  } }
+
+        public LinearBaseline(int m, int b) : base()
+        {
+            this.m = m;
+            this.b = b;
+        }
+
+        public override double eval(double pt)
+        {
+            return m * pt + b;
+        }
+          public LinearBaseline(double m, double b)
+        {
+            this.m = m;
+            this.b = b;
+            cache_valid = false;
+        }
+
+
+    }
+    public class Noise : CachedCurve
+    {
+        private double amplitude = 0;
+
+        Random rnd;
+        public Noise(double amplitude)
+        {
+            this.amplitude = amplitude;
+            rnd = new Random();
+        }
+
+        public double Amplitude {
+            get => this.amplitude ; 
+            set {
+                this.amplitude = value; 
+                Invalidate(); }
+        }
+
+        public override double eval(double pt)
+        {
+            return rnd.NextDouble() * this.amplitude;
+        }
+    } 
+
+    
+
+    public class Peak
+    {
+
+        private string _name = "";
+        public string Name { get
+            {
+                if (_name == "")
+                    return Mode.ToString();
+                else
+                    return _name;
+            } set { _name = value; } }
+        public bool inBounds(double f)
+        {
+            return Math.Abs(f - mean) < 3 * stdev;
+        }
+        public double mean = 0.5;
+        public double height = 1;
+        //public double stdev = 0.1;
+        public double stdev
+        {
+            get
+            {
+                return mean / Math.Sqrt(tPlates);
+            }
+            set { }
+        }
+        public double skew = 0.0;
+        private int size = 1024;
+        private double tPlates = 100;
+        public double TPlates
+        {
+            get { return tPlates; }
+            set { tPlates = value;
+                stdev = mean / Math.Sqrt(tPlates);
+                reCache();
+            }
+        }
+        public double Mode
+        {
+            get { reCache();
+                int maxPos = 0;
+                double maxHeight = 0;
+            for(int i = 0; i < cache.Length; i++)
+                {
+                    if(cache[i] > maxHeight)
+                    {
+                        maxPos = i;
+                        maxHeight = cache[i];
+                    }
+                }
+                return ((double)maxPos * runLength / (double)size);
+            }
+            set {
+                mean = value;
+                double diff = mean - Mode;
+                mean = mean + diff;
+            }
+        }
+        public int IntMode
+        {
+            get
+            {
+                reCache();
+                int maxPos = 0;
+                double maxHeight = 0;
+                for (int i = 0; i < cache.Length; i++)
+                {
+                    if (cache[i] > maxHeight)
+                    {
+                        maxPos = i;
+                        maxHeight = cache[i];
+                    }
+                }
+                return maxPos;
+            }
+            set
+            {
+
+            }
+        }
+
+        public int Size
+        {
+            get { return size; }
+            set { size = value; reCache(); }
+        }
+        private double runLength = 1;
+        public double RunLength
+        {
+            get { return runLength;  }
+            set { runLength = value; cache_valid = false; }
+        }
+        Normal dist;
+        public Peak()
+        {
+            
+        }
+        public Peak(double rf, double height, double tplates, double skew)
+        {
+            this.mean = rf;
+            this.height = height;
+            this.TPlates = tplates;
+            this.skew = skew;
+            this.dist = new Normal(mean, stdev);
+            
+        }
+        public double eval(double pt)
+        {
+            return 2 * Normal.PDF(mean, stdev, pt) * height * Normal.CDF(mean, stdev, pt * skew - (mean*(skew-1)));
+        }
+        private bool cache_valid = false;
+        protected double[] cache;
+        public void reCache()
+        {
+            cache = new double[size];
+            for(int i=0; i<size; i++)
+            {
+                cache[i] = eval(((double)i * runLength) / ((double)size));
+            }
+            cache_valid = true;
+        }
+        public double[] Cache
+        {
+            get
+            {
+                if (cache_valid) return cache;
+                else { reCache(); return cache; }
+            }
+            set { }
+        }
+        public void Invalidate()
+        {
+            cache_valid = false;
+        }
+
+    }
+
+    public class PeakList : BindingList<Peak>
+    {
+
+    }
+  
+    public class Profile
+    {
+        public double[] spec;
+        public BindingList<Peak> peaks;
+        public LinearBaseline baseline = new LinearBaseline(0, 0);
+        public Noise noise = new Noise(0);
+        public int size = 1024;
+        protected double runLength =  1;
+        public double RunLength
+        {
+            get
+            {
+                return runLength;
+            }
+            set
+            {
+                runLength = value;
+                foreach(Peak p in peaks)
+                {
+                    p.RunLength = value;
+                }
+                baseline.RunLength = value;
+                noise.RunLength = value;
+            }
+        }
+        public Dictionary<int, Peak> peakModes = new Dictionary<int, Peak>();
+        public void buildCache()
+        {
+            
+            peakModes = new Dictionary<int, Peak>();
+            double[] line = new double[size];
+            for (int i = 0; i < size; i++) line[i] = 0;
+            foreach(Peak p in peaks)
+            {
+                if (!peakModes.ContainsKey(p.IntMode))
+                peakModes.Add(p.IntMode,p);
+                double[] c = p.Cache;
+                for (int i = 0; i < size; i++) line[i] += c[i];
+            }
+            double[] f = baseline.Cache;
+            for (int i = 0; i < size; i++) line[i] += f[i];
+            f = noise.Cache;
+            for (int i = 0; i < size; i++) line[i] += f[i];
+
+            this.spec = line;
+        }
+        public Profile(int size = 1024)
+        {
+            spec = new double[size];
+            
+            this.peaks = new PeakList();
+        }
+
+
+    }
+}
