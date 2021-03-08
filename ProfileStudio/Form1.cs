@@ -83,6 +83,7 @@ namespace ProfileStudio
         private void addBtn_Click(object sender, EventArgs e)
         {
             Peak p = new Peak();
+            p.parent = profile;
             p.RunLength = profile.RunLength;
             bindingSource1.Add(p);
 
@@ -216,7 +217,7 @@ namespace ProfileStudio
         private void button1_Click(object sender, EventArgs e)
         {
             Peak myPeak = (Peak)listBox1.SelectedItem;
-            Peak newPeak = new Peak(myPeak.mean, myPeak.height, myPeak.TPlates, myPeak.skew);
+            Peak newPeak = new Peak(myPeak.mean, myPeak.height, myPeak.TPlates, myPeak.skew, profile);
             newPeak.RunLength = profile.RunLength;
 
             bindingSource1.Add(newPeak);
@@ -312,6 +313,11 @@ namespace ProfileStudio
             {
                 update();
             }
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
 
         public void update()

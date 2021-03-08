@@ -117,6 +117,58 @@ namespace ProfileStudio
                 else
                     return _name;
             } set { _name = value; } }
+        public double AreaFraction
+        {
+            get {
+                double sum = 0;
+                foreach (Peak p in parent.peaks)
+                {
+                    sum += p.height;
+                }
+                return (height / sum);
+            }
+            set {
+        
+            }
+        }
+        public string UIRetTime
+        {
+            get
+            {
+                return Mode.ToString("F2");
+            }
+            set
+            {
+                try
+                {
+                    Mode = Double.Parse(value);
+                }
+                catch
+                {
+                    throw new FormatException("Error: cannot parse");
+                }
+            }
+        }
+        public String UIArea
+        {
+            get
+            {
+                return height.ToString("F2");
+            }
+            set
+            {
+
+                double.TryParse(value, out height);
+            }
+        }
+    
+        public string UIAreaPercent
+        {
+            get {
+
+                return AreaFraction.ToString("P2"); }
+            set { height = float.Parse(value); }
+        }
         public bool inBounds(double f)
         {
             return Math.Abs(f - mean) < 3 * stdev;
@@ -133,8 +185,10 @@ namespace ProfileStudio
             set { }
         }
         public double skew = 0.0;
+        public Profile parent = null;
         private int size = 1024;
         private double tPlates = 100;
+
         public double TPlates
         {
             get { return tPlates; }
@@ -203,13 +257,15 @@ namespace ProfileStudio
         {
             
         }
-        public Peak(double rf, double height, double tplates, double skew)
+        public Peak(double rf, double height, double tplates, double skew, Profile parent)
         {
             this.mean = rf;
             this.height = height;
             this.TPlates = tplates;
             this.skew = skew;
             this.dist = new Normal(mean, stdev);
+            this.parent = parent;
+
             
         }
         public double eval(double pt)

@@ -37,6 +37,8 @@ namespace ProfileStudio
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
             this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.bindingSource1 = new System.Windows.Forms.BindingSource(this.components);
             this.numThickness = new System.Windows.Forms.NumericUpDown();
             this.label10 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
@@ -66,14 +68,20 @@ namespace ProfileStudio
             this.delBtn = new System.Windows.Forms.Button();
             this.addBtn = new System.Windows.Forms.Button();
             this.listBox1 = new System.Windows.Forms.ListBox();
-            this.bindingSource1 = new System.Windows.Forms.BindingSource(this.components);
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
+            this.nameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tPlatesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.modeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.UIArea = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.UIAreaPercent = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.toolStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bindingSource1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numThickness)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.noiseAmp)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.blSlope)).BeginInit();
@@ -86,7 +94,6 @@ namespace ProfileStudio
             ((System.ComponentModel.ISupportInitialize)(this.heightUpDown)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.rfSlider)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.rfUpDown)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bindingSource1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -96,7 +103,7 @@ namespace ProfileStudio
             this.toolStripButton1});
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
-            this.toolStrip1.Size = new System.Drawing.Size(881, 25);
+            this.toolStrip1.Size = new System.Drawing.Size(902, 25);
             this.toolStrip1.TabIndex = 0;
             this.toolStrip1.Text = "toolStrip1";
             this.toolStrip1.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.toolStrip1_ItemClicked);
@@ -118,6 +125,7 @@ namespace ProfileStudio
             // 
             // splitContainer1.Panel1
             // 
+            this.splitContainer1.Panel1.Controls.Add(this.dataGridView1);
             this.splitContainer1.Panel1.Controls.Add(this.numThickness);
             this.splitContainer1.Panel1.Controls.Add(this.label10);
             this.splitContainer1.Panel1.Controls.Add(this.label9);
@@ -152,13 +160,36 @@ namespace ProfileStudio
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.chart1);
-            this.splitContainer1.Size = new System.Drawing.Size(881, 549);
-            this.splitContainer1.SplitterDistance = 344;
+            this.splitContainer1.Size = new System.Drawing.Size(902, 758);
+            this.splitContainer1.SplitterDistance = 352;
             this.splitContainer1.TabIndex = 1;
+            // 
+            // dataGridView1
+            // 
+            this.dataGridView1.AllowUserToAddRows = false;
+            this.dataGridView1.AutoGenerateColumns = false;
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.nameDataGridViewTextBoxColumn,
+            this.tPlatesDataGridViewTextBoxColumn,
+            this.modeDataGridViewTextBoxColumn,
+            this.UIArea,
+            this.UIAreaPercent});
+            this.dataGridView1.DataSource = this.bindingSource1;
+            this.dataGridView1.Location = new System.Drawing.Point(3, 134);
+            this.dataGridView1.MultiSelect = false;
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.Size = new System.Drawing.Size(346, 143);
+            this.dataGridView1.TabIndex = 30;
+            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
+            // 
+            // bindingSource1
+            // 
+            this.bindingSource1.DataSource = typeof(ProfileStudio.PeakList);
             // 
             // numThickness
             // 
-            this.numThickness.Location = new System.Drawing.Point(102, 496);
+            this.numThickness.Location = new System.Drawing.Point(99, 648);
             this.numThickness.Minimum = new decimal(new int[] {
             1,
             0,
@@ -177,7 +208,7 @@ namespace ProfileStudio
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(14, 499);
+            this.label10.Location = new System.Drawing.Point(11, 651);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(82, 13);
             this.label10.TabIndex = 28;
@@ -186,7 +217,7 @@ namespace ProfileStudio
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(14, 472);
+            this.label9.Location = new System.Drawing.Point(11, 624);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(103, 13);
             this.label9.TabIndex = 27;
@@ -195,7 +226,7 @@ namespace ProfileStudio
             // btnPickColor
             // 
             this.btnPickColor.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.btnPickColor.Location = new System.Drawing.Point(123, 467);
+            this.btnPickColor.Location = new System.Drawing.Point(120, 619);
             this.btnPickColor.Name = "btnPickColor";
             this.btnPickColor.Size = new System.Drawing.Size(75, 23);
             this.btnPickColor.TabIndex = 26;
@@ -205,7 +236,7 @@ namespace ProfileStudio
             // 
             // btnSetName
             // 
-            this.btnSetName.Location = new System.Drawing.Point(280, 131);
+            this.btnSetName.Location = new System.Drawing.Point(277, 283);
             this.btnSetName.Name = "btnSetName";
             this.btnSetName.Size = new System.Drawing.Size(32, 23);
             this.btnSetName.TabIndex = 25;
@@ -216,7 +247,7 @@ namespace ProfileStudio
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(14, 136);
+            this.label8.Location = new System.Drawing.Point(11, 288);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(66, 13);
             this.label8.TabIndex = 24;
@@ -224,7 +255,7 @@ namespace ProfileStudio
             // 
             // peakNameBox
             // 
-            this.peakNameBox.Location = new System.Drawing.Point(86, 133);
+            this.peakNameBox.Location = new System.Drawing.Point(83, 285);
             this.peakNameBox.Name = "peakNameBox";
             this.peakNameBox.Size = new System.Drawing.Size(186, 20);
             this.peakNameBox.TabIndex = 23;
@@ -240,7 +271,7 @@ namespace ProfileStudio
             0,
             0,
             131072});
-            this.noiseAmp.Location = new System.Drawing.Point(106, 441);
+            this.noiseAmp.Location = new System.Drawing.Point(103, 593);
             this.noiseAmp.Name = "noiseAmp";
             this.noiseAmp.Size = new System.Drawing.Size(71, 20);
             this.noiseAmp.TabIndex = 22;
@@ -254,7 +285,7 @@ namespace ProfileStudio
             0,
             0,
             131072});
-            this.blSlope.Location = new System.Drawing.Point(247, 412);
+            this.blSlope.Location = new System.Drawing.Point(244, 564);
             this.blSlope.Maximum = new decimal(new int[] {
             10,
             0,
@@ -278,7 +309,7 @@ namespace ProfileStudio
             0,
             0,
             65536});
-            this.blStart.Location = new System.Drawing.Point(93, 412);
+            this.blStart.Location = new System.Drawing.Point(90, 564);
             this.blStart.Minimum = new decimal(new int[] {
             100,
             0,
@@ -292,7 +323,7 @@ namespace ProfileStudio
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(14, 443);
+            this.label7.Location = new System.Drawing.Point(11, 595);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(86, 13);
             this.label7.TabIndex = 19;
@@ -301,7 +332,7 @@ namespace ProfileStudio
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(170, 414);
+            this.label6.Location = new System.Drawing.Point(167, 566);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(78, 13);
             this.label6.TabIndex = 18;
@@ -310,7 +341,7 @@ namespace ProfileStudio
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(14, 414);
+            this.label5.Location = new System.Drawing.Point(11, 566);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(73, 13);
             this.label5.TabIndex = 17;
@@ -329,7 +360,7 @@ namespace ProfileStudio
             // skewSlider
             // 
             this.skewSlider.Enabled = false;
-            this.skewSlider.Location = new System.Drawing.Point(15, 366);
+            this.skewSlider.Location = new System.Drawing.Point(12, 518);
             this.skewSlider.Maximum = 10000;
             this.skewSlider.Minimum = -10000;
             this.skewSlider.Name = "skewSlider";
@@ -346,7 +377,7 @@ namespace ProfileStudio
             0,
             0,
             131072});
-            this.skewUpDown.Location = new System.Drawing.Point(173, 340);
+            this.skewUpDown.Location = new System.Drawing.Point(170, 492);
             this.skewUpDown.Maximum = new decimal(new int[] {
             10,
             0,
@@ -365,7 +396,7 @@ namespace ProfileStudio
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(12, 342);
+            this.label4.Location = new System.Drawing.Point(9, 494);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(56, 13);
             this.label4.TabIndex = 13;
@@ -373,7 +404,7 @@ namespace ProfileStudio
             // 
             // stDevSlider
             // 
-            this.stDevSlider.Location = new System.Drawing.Point(15, 305);
+            this.stDevSlider.Location = new System.Drawing.Point(12, 457);
             this.stDevSlider.Maximum = 15000;
             this.stDevSlider.Minimum = 1;
             this.stDevSlider.Name = "stDevSlider";
@@ -385,7 +416,7 @@ namespace ProfileStudio
             // stDevUpDown
             // 
             this.stDevUpDown.DecimalPlaces = 1;
-            this.stDevUpDown.Location = new System.Drawing.Point(173, 286);
+            this.stDevUpDown.Location = new System.Drawing.Point(170, 438);
             this.stDevUpDown.Maximum = new decimal(new int[] {
             15000,
             0,
@@ -409,7 +440,7 @@ namespace ProfileStudio
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(12, 288);
+            this.label3.Location = new System.Drawing.Point(9, 440);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(92, 13);
             this.label3.TabIndex = 10;
@@ -417,11 +448,13 @@ namespace ProfileStudio
             // 
             // heightSlider
             // 
-            this.heightSlider.Location = new System.Drawing.Point(15, 249);
+            this.heightSlider.Location = new System.Drawing.Point(12, 401);
             this.heightSlider.Maximum = 10000;
+            this.heightSlider.Minimum = 1;
             this.heightSlider.Name = "heightSlider";
             this.heightSlider.Size = new System.Drawing.Size(296, 45);
             this.heightSlider.TabIndex = 9;
+            this.heightSlider.Value = 1;
             this.heightSlider.Scroll += new System.EventHandler(this.heightSlider_Scroll);
             // 
             // heightUpDown
@@ -432,12 +465,17 @@ namespace ProfileStudio
             0,
             0,
             131072});
-            this.heightUpDown.Location = new System.Drawing.Point(173, 230);
+            this.heightUpDown.Location = new System.Drawing.Point(170, 382);
             this.heightUpDown.Maximum = new decimal(new int[] {
             10,
             0,
             0,
             0});
+            this.heightUpDown.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            131072});
             this.heightUpDown.Name = "heightUpDown";
             this.heightUpDown.Size = new System.Drawing.Size(138, 20);
             this.heightUpDown.TabIndex = 8;
@@ -451,7 +489,7 @@ namespace ProfileStudio
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(12, 232);
+            this.label2.Location = new System.Drawing.Point(9, 384);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(56, 13);
             this.label2.TabIndex = 7;
@@ -459,11 +497,13 @@ namespace ProfileStudio
             // 
             // rfSlider
             // 
-            this.rfSlider.Location = new System.Drawing.Point(15, 190);
+            this.rfSlider.Location = new System.Drawing.Point(12, 342);
             this.rfSlider.Maximum = 1000;
+            this.rfSlider.Minimum = 1;
             this.rfSlider.Name = "rfSlider";
             this.rfSlider.Size = new System.Drawing.Size(296, 45);
             this.rfSlider.TabIndex = 6;
+            this.rfSlider.Value = 1;
             this.rfSlider.Scroll += new System.EventHandler(this.rfSlider_Scroll);
             // 
             // rfUpDown
@@ -474,12 +514,17 @@ namespace ProfileStudio
             0,
             0,
             131072});
-            this.rfUpDown.Location = new System.Drawing.Point(173, 171);
+            this.rfUpDown.Location = new System.Drawing.Point(170, 323);
             this.rfUpDown.Maximum = new decimal(new int[] {
             1,
             0,
             0,
             0});
+            this.rfUpDown.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            131072});
             this.rfUpDown.Name = "rfUpDown";
             this.rfUpDown.Size = new System.Drawing.Size(138, 20);
             this.rfUpDown.TabIndex = 5;
@@ -493,7 +538,7 @@ namespace ProfileStudio
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(12, 173);
+            this.label1.Location = new System.Drawing.Point(9, 325);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(79, 13);
             this.label1.TabIndex = 4;
@@ -530,10 +575,6 @@ namespace ProfileStudio
             this.listBox1.TabIndex = 1;
             this.listBox1.SelectedIndexChanged += new System.EventHandler(this.listBox1_SelectedIndexChanged);
             // 
-            // bindingSource1
-            // 
-            this.bindingSource1.DataSource = typeof(ProfileStudio.PeakList);
-            // 
             // chart1
             // 
             this.chart1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -555,15 +596,53 @@ namespace ProfileStudio
             series1.Legend = "Legend1";
             series1.Name = "Series1";
             this.chart1.Series.Add(series1);
-            this.chart1.Size = new System.Drawing.Size(530, 543);
+            this.chart1.Size = new System.Drawing.Size(543, 752);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
+            // 
+            // nameDataGridViewTextBoxColumn
+            // 
+            this.nameDataGridViewTextBoxColumn.DataPropertyName = "Name";
+            this.nameDataGridViewTextBoxColumn.HeaderText = "Name";
+            this.nameDataGridViewTextBoxColumn.MinimumWidth = 20;
+            this.nameDataGridViewTextBoxColumn.Name = "nameDataGridViewTextBoxColumn";
+            // 
+            // tPlatesDataGridViewTextBoxColumn
+            // 
+            this.tPlatesDataGridViewTextBoxColumn.DataPropertyName = "TPlates";
+            this.tPlatesDataGridViewTextBoxColumn.HeaderText = "T. Plates";
+            this.tPlatesDataGridViewTextBoxColumn.MinimumWidth = 15;
+            this.tPlatesDataGridViewTextBoxColumn.Name = "tPlatesDataGridViewTextBoxColumn";
+            this.tPlatesDataGridViewTextBoxColumn.Width = 40;
+            // 
+            // modeDataGridViewTextBoxColumn
+            // 
+            this.modeDataGridViewTextBoxColumn.DataPropertyName = "UIRetTime";
+            this.modeDataGridViewTextBoxColumn.HeaderText = "Ret. Time";
+            this.modeDataGridViewTextBoxColumn.Name = "modeDataGridViewTextBoxColumn";
+            this.modeDataGridViewTextBoxColumn.Width = 40;
+            // 
+            // UIArea
+            // 
+            this.UIArea.DataPropertyName = "UIArea";
+            this.UIArea.HeaderText = "Area";
+            this.UIArea.MinimumWidth = 20;
+            this.UIArea.Name = "UIArea";
+            this.UIArea.Width = 40;
+            // 
+            // UIAreaPercent
+            // 
+            this.UIAreaPercent.DataPropertyName = "UIAreaPercent";
+            this.UIAreaPercent.HeaderText = "Area (%)";
+            this.UIAreaPercent.Name = "UIAreaPercent";
+            this.UIAreaPercent.ReadOnly = true;
+            this.UIAreaPercent.Width = 40;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(881, 574);
+            this.ClientSize = new System.Drawing.Size(902, 783);
             this.Controls.Add(this.splitContainer1);
             this.Controls.Add(this.toolStrip1);
             this.Name = "Form1";
@@ -576,6 +655,8 @@ namespace ProfileStudio
             this.splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bindingSource1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numThickness)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.noiseAmp)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.blSlope)).EndInit();
@@ -588,7 +669,6 @@ namespace ProfileStudio
             ((System.ComponentModel.ISupportInitialize)(this.heightUpDown)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.rfSlider)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.rfUpDown)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bindingSource1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -632,5 +712,11 @@ namespace ProfileStudio
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Button btnPickColor;
         private System.Windows.Forms.ColorDialog colorDialog1;
+        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn nameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tPlatesDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn modeDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn UIArea;
+        private System.Windows.Forms.DataGridViewTextBoxColumn UIAreaPercent;
     }
 }
