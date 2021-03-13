@@ -15,7 +15,12 @@ namespace ProfileStudio
     public partial class Form1 : Form, updateListener
     {
 
-
+        private bool peakMarkers = false;
+        public bool PeakMarkers
+        {
+            get { return peakMarkers; }
+            set { peakMarkers = value; update(); }
+        }
             public Form1()
             {
                 this.profile = new Profile();
@@ -400,8 +405,11 @@ namespace ProfileStudio
                 if (profile.peakModes.ContainsKey(i))
                 {
                     s.Points[idx].Label = profile.peakModes[i].Number.ToString();
-                    s.Points[idx].MarkerStyle = MarkerStyle.Square;
-                    s.Points[idx].MarkerColor = Color.Black;
+                    if (PeakMarkers)
+                    {
+                        s.Points[idx].MarkerStyle = MarkerStyle.Square;
+                        s.Points[idx].MarkerColor = Color.Black;
+                    }
                 }
                 
             }
