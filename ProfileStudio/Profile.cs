@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using MathNet.Numerics.Distributions;
 using System.ComponentModel;
+using System.Globalization;
 
 namespace ProfileStudio
 {
@@ -110,10 +111,22 @@ namespace ProfileStudio
     {
 
         private string _name = "";
+        public int Number
+        {
+            get
+            {
+                return 1 + parent.peaks.IndexOf(this);
+            }
+            set
+            {
+                parent.peaks.Remove(this);
+                parent.peaks.Insert(value - 1, this);
+            }
+        }
         public string Name { get
             {
                 if (_name == "")
-                    return Mode.ToString();
+                    return UIRetTime;
                 else
                     return _name;
             } set { _name = value; } }
@@ -145,7 +158,6 @@ namespace ProfileStudio
                 }
                 catch
                 {
-                    throw new FormatException("Error: cannot parse");
                 }
             }
         }
@@ -199,9 +211,10 @@ namespace ProfileStudio
         }
         public double Mode
         {
-            get { reCache();
+            get { 
                 int maxPos = 0;
                 double maxHeight = 0;
+                if (!cache_valid) reCache();
             for(int i = 0; i < cache.Length; i++)
                 {
                     if(cache[i] > maxHeight)
@@ -214,6 +227,7 @@ namespace ProfileStudio
             }
             set {
                 mean = value;
+                reCache();
                 double diff = mean - Mode;
                 mean = mean + diff;
             }
@@ -303,10 +317,25 @@ namespace ProfileStudio
     {
 
     }
-  
+    /*
+    public class ByRf : IComparer<Peak>
+    {
+        int IComparer<Peak>.Compare(Peak x, Peak y)
+        {
+            if (x.mean > y.mean)
+                    return -1;
+            if (x.mean > y.mean)
+                return 1;
+            else
+                return 0;
+
+        }
+    }
+    */
     public class Profile
     {
         public double[] spec;
+        public List<Peak> peakList = new List<Peak>();
         public BindingList<Peak> peaks;
         public LinearBaseline baseline = new LinearBaseline(0, 0);
         public Noise noise = new Noise(0);
@@ -332,7 +361,8 @@ namespace ProfileStudio
         public Dictionary<int, Peak> peakModes = new Dictionary<int, Peak>();
         public void buildCache()
         {
-            
+            peakList.Sort((Peak x, Peak y) => x.mean.CompareTo(y.mean));
+            peaks.ResetBindings();
             peakModes = new Dictionary<int, Peak>();
             double[] line = new double[size];
             for (int i = 0; i < size; i++) line[i] = 0;
@@ -354,7 +384,8 @@ namespace ProfileStudio
         {
             spec = new double[size];
             
-            this.peaks = new PeakList();
+            this.peaks = new BindingList<Peak>(peakList);
+            
         }
 
 

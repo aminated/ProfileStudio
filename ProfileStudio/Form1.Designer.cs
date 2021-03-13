@@ -31,13 +31,22 @@ namespace ProfileStudio
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
+            this.toolStripButton2 = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
+            this.toolStripButton3 = new System.Windows.Forms.ToolStripButton();
+            this.toolStripButton4 = new System.Windows.Forms.ToolStripButton();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.Number = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.modeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.nameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tPlatesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.UIArea = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.UIAreaPercent = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bindingSource1 = new System.Windows.Forms.BindingSource(this.components);
             this.numThickness = new System.Windows.Forms.NumericUpDown();
             this.label10 = new System.Windows.Forms.Label();
@@ -70,11 +79,7 @@ namespace ProfileStudio
             this.listBox1 = new System.Windows.Forms.ListBox();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
-            this.nameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tPlatesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.modeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.UIArea = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.UIAreaPercent = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.toolStripButton5 = new System.Windows.Forms.ToolStripButton();
             this.toolStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -100,7 +105,11 @@ namespace ProfileStudio
             // toolStrip1
             // 
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripButton1});
+            this.toolStripButton2,
+            this.toolStripButton5,
+            this.toolStripButton1,
+            this.toolStripButton3,
+            this.toolStripButton4});
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
             this.toolStrip1.Size = new System.Drawing.Size(902, 25);
@@ -108,14 +117,39 @@ namespace ProfileStudio
             this.toolStrip1.Text = "toolStrip1";
             this.toolStrip1.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.toolStrip1_ItemClicked);
             // 
+            // toolStripButton2
+            // 
+            this.toolStripButton2.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton2.Image")));
+            this.toolStripButton2.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.toolStripButton2.Name = "toolStripButton2";
+            this.toolStripButton2.Size = new System.Drawing.Size(93, 22);
+            this.toolStripButton2.Text = "Load Project";
+            // 
             // toolStripButton1
             // 
             this.toolStripButton1.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton1.Image")));
             this.toolStripButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton1.Name = "toolStripButton1";
-            this.toolStripButton1.Size = new System.Drawing.Size(86, 22);
-            this.toolStripButton1.Text = "Save Graph";
-            this.toolStripButton1.Click += new System.EventHandler(this.toolStripButton1_Click);
+            this.toolStripButton1.Size = new System.Drawing.Size(109, 22);
+            this.toolStripButton1.Text = "Save Peak Table";
+            this.toolStripButton1.Click += new System.EventHandler(this.toolStripButton1_Click_1);
+            // 
+            // toolStripButton3
+            // 
+            this.toolStripButton3.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton3.Image")));
+            this.toolStripButton3.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.toolStripButton3.Name = "toolStripButton3";
+            this.toolStripButton3.Size = new System.Drawing.Size(118, 22);
+            this.toolStripButton3.Text = "Generate Report..";
+            // 
+            // toolStripButton4
+            // 
+            this.toolStripButton4.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.toolStripButton4.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton4.Image")));
+            this.toolStripButton4.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.toolStripButton4.Name = "toolStripButton4";
+            this.toolStripButton4.Size = new System.Drawing.Size(23, 22);
+            this.toolStripButton4.Text = "Save Project";
             // 
             // splitContainer1
             // 
@@ -170,9 +204,10 @@ namespace ProfileStudio
             this.dataGridView1.AutoGenerateColumns = false;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Number,
+            this.modeDataGridViewTextBoxColumn,
             this.nameDataGridViewTextBoxColumn,
             this.tPlatesDataGridViewTextBoxColumn,
-            this.modeDataGridViewTextBoxColumn,
             this.UIArea,
             this.UIAreaPercent});
             this.dataGridView1.DataSource = this.bindingSource1;
@@ -182,6 +217,52 @@ namespace ProfileStudio
             this.dataGridView1.Size = new System.Drawing.Size(346, 143);
             this.dataGridView1.TabIndex = 30;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
+            this.dataGridView1.RowEnter += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_RowEnter);
+            // 
+            // Number
+            // 
+            this.Number.DataPropertyName = "Number";
+            this.Number.HeaderText = "#";
+            this.Number.Name = "Number";
+            this.Number.Width = 25;
+            // 
+            // modeDataGridViewTextBoxColumn
+            // 
+            this.modeDataGridViewTextBoxColumn.DataPropertyName = "UIRetTime";
+            this.modeDataGridViewTextBoxColumn.HeaderText = "Ret. Time";
+            this.modeDataGridViewTextBoxColumn.Name = "modeDataGridViewTextBoxColumn";
+            this.modeDataGridViewTextBoxColumn.Width = 40;
+            // 
+            // nameDataGridViewTextBoxColumn
+            // 
+            this.nameDataGridViewTextBoxColumn.DataPropertyName = "Name";
+            this.nameDataGridViewTextBoxColumn.HeaderText = "Name";
+            this.nameDataGridViewTextBoxColumn.MinimumWidth = 20;
+            this.nameDataGridViewTextBoxColumn.Name = "nameDataGridViewTextBoxColumn";
+            // 
+            // tPlatesDataGridViewTextBoxColumn
+            // 
+            this.tPlatesDataGridViewTextBoxColumn.DataPropertyName = "TPlates";
+            this.tPlatesDataGridViewTextBoxColumn.HeaderText = "T. Plates";
+            this.tPlatesDataGridViewTextBoxColumn.MinimumWidth = 15;
+            this.tPlatesDataGridViewTextBoxColumn.Name = "tPlatesDataGridViewTextBoxColumn";
+            this.tPlatesDataGridViewTextBoxColumn.Width = 40;
+            // 
+            // UIArea
+            // 
+            this.UIArea.DataPropertyName = "UIArea";
+            this.UIArea.HeaderText = "Area";
+            this.UIArea.MinimumWidth = 20;
+            this.UIArea.Name = "UIArea";
+            this.UIArea.Width = 40;
+            // 
+            // UIAreaPercent
+            // 
+            this.UIAreaPercent.DataPropertyName = "UIAreaPercent";
+            this.UIAreaPercent.HeaderText = "Area (%)";
+            this.UIAreaPercent.Name = "UIAreaPercent";
+            this.UIAreaPercent.ReadOnly = true;
+            this.UIAreaPercent.Width = 40;
             // 
             // bindingSource1
             // 
@@ -503,12 +584,12 @@ namespace ProfileStudio
             this.rfSlider.Name = "rfSlider";
             this.rfSlider.Size = new System.Drawing.Size(296, 45);
             this.rfSlider.TabIndex = 6;
-            this.rfSlider.Value = 1;
+            this.rfSlider.Value = 2;
             this.rfSlider.Scroll += new System.EventHandler(this.rfSlider_Scroll);
             // 
             // rfUpDown
             // 
-            this.rfUpDown.DecimalPlaces = 3;
+            this.rfUpDown.DecimalPlaces = 2;
             this.rfUpDown.Increment = new decimal(new int[] {
             1,
             0,
@@ -580,63 +661,34 @@ namespace ProfileStudio
             this.chart1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            chartArea1.AxisX.LineColor = System.Drawing.Color.Gray;
-            chartArea1.AxisX.MajorGrid.LineColor = System.Drawing.Color.Silver;
-            chartArea1.AxisX.ScaleBreakStyle.Enabled = true;
-            chartArea1.AxisX.ScaleBreakStyle.MaxNumberOfBreaks = 5;
-            chartArea1.AxisY.MajorGrid.LineColor = System.Drawing.Color.Silver;
-            chartArea1.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            this.chart1.Legends.Add(legend1);
+            chartArea4.AxisX.LineColor = System.Drawing.Color.Gray;
+            chartArea4.AxisX.MajorGrid.LineColor = System.Drawing.Color.Silver;
+            chartArea4.AxisX.ScaleBreakStyle.Enabled = true;
+            chartArea4.AxisX.ScaleBreakStyle.MaxNumberOfBreaks = 5;
+            chartArea4.AxisY.MajorGrid.LineColor = System.Drawing.Color.Silver;
+            chartArea4.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea4);
+            legend4.Name = "Legend1";
+            this.chart1.Legends.Add(legend4);
             this.chart1.Location = new System.Drawing.Point(3, 6);
             this.chart1.Name = "chart1";
-            series1.ChartArea = "ChartArea1";
-            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.FastLine;
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            this.chart1.Series.Add(series1);
+            series4.ChartArea = "ChartArea1";
+            series4.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.FastLine;
+            series4.Legend = "Legend1";
+            series4.Name = "Series1";
+            this.chart1.Series.Add(series4);
             this.chart1.Size = new System.Drawing.Size(543, 752);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
             // 
-            // nameDataGridViewTextBoxColumn
+            // toolStripButton5
             // 
-            this.nameDataGridViewTextBoxColumn.DataPropertyName = "Name";
-            this.nameDataGridViewTextBoxColumn.HeaderText = "Name";
-            this.nameDataGridViewTextBoxColumn.MinimumWidth = 20;
-            this.nameDataGridViewTextBoxColumn.Name = "nameDataGridViewTextBoxColumn";
-            // 
-            // tPlatesDataGridViewTextBoxColumn
-            // 
-            this.tPlatesDataGridViewTextBoxColumn.DataPropertyName = "TPlates";
-            this.tPlatesDataGridViewTextBoxColumn.HeaderText = "T. Plates";
-            this.tPlatesDataGridViewTextBoxColumn.MinimumWidth = 15;
-            this.tPlatesDataGridViewTextBoxColumn.Name = "tPlatesDataGridViewTextBoxColumn";
-            this.tPlatesDataGridViewTextBoxColumn.Width = 40;
-            // 
-            // modeDataGridViewTextBoxColumn
-            // 
-            this.modeDataGridViewTextBoxColumn.DataPropertyName = "UIRetTime";
-            this.modeDataGridViewTextBoxColumn.HeaderText = "Ret. Time";
-            this.modeDataGridViewTextBoxColumn.Name = "modeDataGridViewTextBoxColumn";
-            this.modeDataGridViewTextBoxColumn.Width = 40;
-            // 
-            // UIArea
-            // 
-            this.UIArea.DataPropertyName = "UIArea";
-            this.UIArea.HeaderText = "Area";
-            this.UIArea.MinimumWidth = 20;
-            this.UIArea.Name = "UIArea";
-            this.UIArea.Width = 40;
-            // 
-            // UIAreaPercent
-            // 
-            this.UIAreaPercent.DataPropertyName = "UIAreaPercent";
-            this.UIAreaPercent.HeaderText = "Area (%)";
-            this.UIAreaPercent.Name = "UIAreaPercent";
-            this.UIAreaPercent.ReadOnly = true;
-            this.UIAreaPercent.Width = 40;
+            this.toolStripButton5.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton5.Image")));
+            this.toolStripButton5.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.toolStripButton5.Name = "toolStripButton5";
+            this.toolStripButton5.Size = new System.Drawing.Size(86, 22);
+            this.toolStripButton5.Text = "Save Graph";
+            this.toolStripButton5.Click += new System.EventHandler(this.toolStripButton1_Click);
             // 
             // Form1
             // 
@@ -705,7 +757,6 @@ namespace ProfileStudio
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.TextBox peakNameBox;
-        private System.Windows.Forms.ToolStripButton toolStripButton1;
         private System.Windows.Forms.Button btnSetName;
         private System.Windows.Forms.NumericUpDown numThickness;
         private System.Windows.Forms.Label label10;
@@ -713,10 +764,16 @@ namespace ProfileStudio
         private System.Windows.Forms.Button btnPickColor;
         private System.Windows.Forms.ColorDialog colorDialog1;
         private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Number;
+        private System.Windows.Forms.DataGridViewTextBoxColumn modeDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn nameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn tPlatesDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn modeDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn UIArea;
         private System.Windows.Forms.DataGridViewTextBoxColumn UIAreaPercent;
+        private System.Windows.Forms.ToolStripButton toolStripButton2;
+        private System.Windows.Forms.ToolStripButton toolStripButton1;
+        private System.Windows.Forms.ToolStripButton toolStripButton3;
+        private System.Windows.Forms.ToolStripButton toolStripButton4;
+        private System.Windows.Forms.ToolStripButton toolStripButton5;
     }
 }

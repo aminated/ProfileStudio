@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -134,7 +135,7 @@ namespace ProfileStudio
         }
         private void numericUpDown2_ValueChanged(object sender, EventArgs e)
         {
-            if (selPeak != null)
+            if (selPeak != null && rfUpDown.Value > (decimal)0.00)
             {
                 selPeak.mean = (double)rfUpDown.Value;
                 updateControls();
@@ -143,7 +144,7 @@ namespace ProfileStudio
 
         private void rfUpDown_ValueChanged(object sender, EventArgs e)
         {
-            if (selPeak != null)
+            if (selPeak != null && rfUpDown.Value > (decimal)0.00)
             {
                 selPeak.Mode = (double)rfUpDown.Value;
                 updateControls();
@@ -154,6 +155,7 @@ namespace ProfileStudio
         {
             if (selPeak != null)
             {
+                if(((double)rfSlider.Value / 1000.0) > 0.0)
                 selPeak.Mode = (double)rfSlider.Value / 1000.0;
                 updateControls();
             }
@@ -320,6 +322,65 @@ namespace ProfileStudio
 
         }
 
+        private void dataGridView1_RowEnter(object sender, DataGridViewCellEventArgs e)
+        {
+            try
+            {
+                selPeak = (Peak)dataGridView1.SelectedRows[0].DataBoundItem;
+                updateControls();
+            }
+            catch { }
+        }
+
+        private void toolStripButton1_Click_1(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog1 = new SaveFileDialog();
+
+            saveFileDialog1.Filter = "CSV (Excel compatible)|*.csv";
+            saveFileDialog1.FilterIndex = 2;
+            saveFileDialog1.RestoreDirectory = true;
+            SaveFileDialog sfd = saveFileDialog1;
+            bool fileError = false;
+            if (sfd.ShowDialog() == DialogResult.OK)
+            {
+                if (File.Exists(sfd.FileName))
+                {
+                    try
+                    {
+                        File.Delete(sfd.FileName);
+                    }
+                    catch (IOException ex)
+                    {
+                        fileError = true;
+                        MessageBox.Show("It wasn't possible to write the data to the disk." + ex.Message);
+                    }
+                    try
+                    {
+                        int columnCount = dataGridView1.Columns.Count;
+                        string columnNames = "";
+                        string[] outputCsv = new string[dataGridView1.Rows.Count + 1];
+                        for (int i = 0; i < columnCount; i++)
+                        {
+                            columnNames += dataGridView1.Columns[i].HeaderText.ToString() + ",";
+                        }
+                        outputCsv[0] += columnNames;
+                        for (int i = 1; (i - 1) < dataGridView1.Rows.Count; i++)
+                        {
+                            for (int j = 0; j < columnCount; j++)
+                            {
+                                outputCsv[i] += dataGridView1.Rows[i - 1].Cells[j].Value.ToString() + ",";
+                            }
+                        }
+                        File.WriteAllLines(sfd.FileName, outputCsv, Encoding.UTF8);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error :" + ex.Message);
+                    }
+                }
+            }
+        }
+
         public void update()
             {
             if(selPeak != null)
@@ -338,12 +399,27 @@ namespace ProfileStudio
                 int idx = s.Points.AddXY( xCoord , profile.spec[i]);
                 if (profile.peakModes.ContainsKey(i))
                 {
-                    s.Points[idx].Label = profile.peakModes[i].Name;
+                    s.Points[idx].Label = profile.peakModes[i].Number.ToString();
+                    s.Points[idx].MarkerStyle = MarkerStyle.Square;
+                    s.Points[idx].MarkerColor = Color.Black;
                 }
                 
             }
             chart1.Series.Clear();
             chart1.Series.Add(s);
+            
+            Legend chLeg = chart1.Legends.First<Legend>();
+            chLeg.CustomItems.Clear();
+            foreach(Peak p in profile.peaks)
+            {
+                LegendItem i = new LegendItem();
+                i.ImageStyle = LegendImageStyle.Marker;
+                i.MarkerStyle = MarkerStyle.Square;
+                i.MarkerColor = Color.Black;
+
+                i.Name = p.Number.ToString() + ": " + p.Name;
+                chLeg.CustomItems.Add(i);
+            }
             area.RecalculateAxesScale();
             chart1.Update();
             }
